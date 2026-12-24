@@ -72,9 +72,22 @@ function _forward_digest_observation!(
     control;
     error_if_not_finite::Bool,
 )
+    dists = obs_distributions(hmm, control)
+    return _forward_digest_observation!(
+        current_state_marginals, current_obs_likelihoods, dists, obs; error_if_not_finite
+    )
+end
+
+function _forward_digest_observation!(
+    current_state_marginals::AbstractVector{<:Real},
+    current_obs_likelihoods::AbstractVector{<:Real},
+    dists,
+    obs;
+    error_if_not_finite::Bool,
+)
     a, b = current_state_marginals, current_obs_likelihoods
 
-    obs_logdensities!(b, hmm, obs, control; error_if_not_finite)
+    obs_logdensities!(b, dists, obs; error_if_not_finite)
     logm = maximum(b)
     b .= exp.(b .- logm)
 

@@ -90,5 +90,9 @@ end
                 include(joinpath("hsmm", "$file.jl"))
             end
         end
+
+        @testset verbose = true "Static arrays" begin
+            include("static.jl")
+        end
     end
 end
