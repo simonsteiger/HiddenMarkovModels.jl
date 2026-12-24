@@ -127,13 +127,19 @@ DensityInterface.logdensityof(model::AbstractLatentStateModel) = false
 ## Fill logdensities
 
 function obs_logdensities!(
-    logb::AbstractVector{T},
+    logb::AbstractVector,
     model::AbstractLatentStateModel,
     obs,
     control;
     error_if_not_finite::Bool=true,
-) where {T}
+)
     dists = obs_distributions(model, control)
+    return obs_logdensities!(logb, dists, obs; error_if_not_finite)
+end
+
+function obs_logdensities!(
+    logb::AbstractVector{T}, dists, obs; error_if_not_finite::Bool
+) where {T}
     @simd for i in eachindex(logb, dists)
         logb[i] = logdensityof(dists[i], obs)
     end

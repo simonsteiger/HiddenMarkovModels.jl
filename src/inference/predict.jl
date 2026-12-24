@@ -5,6 +5,14 @@ function predict_next_state!(
     control=nothing,
 )
     trans = transition_matrix(hmm, control)
+    return predict_next_state!(next_state_marginals, trans, current_state_marginals)
+end
+
+function predict_next_state!(
+    next_state_marginals::AbstractVector{<:Real},
+    trans::AbstractMatrix,
+    current_state_marginals::AbstractVector{<:Real},
+)
     mul!(next_state_marginals, transpose(trans), current_state_marginals)
     return next_state_marginals
 end
